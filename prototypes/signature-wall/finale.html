@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INF 125 | We Were Here · NKU Signature Wall</title>
+<style>
+:root{--gold:#FFC72C;--black:#111;--cream:#fffdf5;--ink:#242424}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#eeeef0;color:#202020}
+.site-head{background:#111;color:white;border-bottom:7px solid var(--gold);padding:22px max(18px,4vw)}
+.site-head .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:15px}
+.brandmark{display:grid;place-items:center;width:58px;height:58px;background:var(--gold);color:var(--black);border-radius:14px;font-size:23px;font-weight:900;letter-spacing:-2px;transform:rotate(-4deg)}
+.brand h1{font-size:clamp(25px,3vw,42px);line-height:1.03;margin:0;color:#fff}
+.brand p{font-size:13px;letter-spacing:.1em;color:#dcdcdc;margin:7px 0 0}
+.term{font-size:13px;font-weight:700;color:#fff;letter-spacing:.1em}
+main{max-width:1700px;padding:22px;margin:auto;display:grid;grid-template-columns:minmax(290px,365px) minmax(0,1fr);align-items:start;gap:20px}
+.card{background:white;border-radius:17px;box-shadow:0 6px 25px #0001;overflow:hidden}
+.form{padding:25px}
+.form h2{font-size:29px;line-height:1.12;margin:0 0 12px}
+.form p{line-height:1.5}
+.intro{margin:0 0 19px;color:#454545}
+label{display:block;font-size:13px;font-weight:800;margin:16px 0 7px}
+input{width:100%;padding:13px 12px;border:2px solid #d8d8d8;border-radius:9px;font:inherit;font-size:17px}
+input:focus,button:focus-visible{outline:3px solid #967000;outline-offset:2px}
+.inks{display:flex;gap:12px;margin:9px 0}
+.ink{border:3px solid #fff;outline:1px solid #bbb;border-radius:50%;width:39px;height:39px;cursor:pointer}
+.ink.selected{outline:4px solid var(--gold)}
+.sigbox{border:2px solid #c8c8c8;border-radius:12px;overflow:hidden;background:white}
+#sig{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+.controls{display:flex;gap:10px;margin-top:13px}
+button{cursor:pointer;border:0;border-radius:9px;padding:13px 18px;font:inherit;font-weight:800}
+.primary{flex:1;background:var(--gold);color:#111}
+.primary:disabled{opacity:.52;cursor:default}
+.secondary{background:#ececec}
+.help{background:#fff6d6;border-left:5px solid var(--gold);padding:13px 14px;margin-top:21px;border-radius:8px;font-size:13px;line-height:1.45}
+.wall-area{padding:14px}
+.frame{background:#fffbf1;border:2px solid #171717;box-shadow:0 6px 20px #0002}
+#wall{display:block;width:100%;height:auto;aspect-ratio:1800/1100;background:#fffdf5}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;margin-top:11px;font-size:14px;color:#555}
+.bar strong{color:#101010}
+#status{font-size:13px;color:#666}
+.small{font-size:12px;color:#606060;margin:7px 0 0;line-height:1.4}
+.projector-link{color:#262626;text-decoration:underline;font-weight:700}
+@media(max-width:950px){main{grid-template-columns:1fr}.form{max-width:680px}.site-head{padding:18px}main{padding:13px}}
+.projector main{display:block;max-width:none;padding:0;margin:0;height:calc(100dvh - 122px)}
+.projector .site-head{padding:9px 20px;border-bottom-width:4px}
+.projector .brandmark{width:39px;height:39px;font-size:17px;border-radius:8px}
+.projector .brand h1{font-size:23px}.projector .brand p{font-size:10px;margin:3px 0 0}
+.projector .term{font-size:11px}
+.projector .form{display:none}
+.projector .wall-area{height:100%;width:100%;padding:9px;background:#111;box-shadow:none;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.projector .frame{max-height:calc(100dvh - 165px);width:min(98vw,calc((100dvh - 165px)*1800/1100));aspect-ratio:1800/1100}
+.projector #wall{height:100%;width:100%}
+.projector .bar{width:100%;color:#eee;padding:0 12px;margin:6px 0 0}
+.projector .bar strong,.projector #status{color:#fff}
+.projector .small{display:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="top"><div class="brand"><div class="brandmark" aria-hidden="true">NKU</div><div><h1>We Were Here.</h1><p>INF 125 · AI LITERACY · CLASS SIGNATURE WALL</p></div></div><div class="term">FALL 2026 • NORTHERN KENTUCKY UNIVERSITY</div></div></header>
+<main>
+<section class="card form">
+<h2>Leave your mark.</h2>
+<p class="intro">We started with questions about AI. We're ending with better ones. Add your own mark to our Fall 2026 class wall.</p>
+<label for="studentName">Name or display name</label><input id="studentName" maxlength="30" autocomplete="off" placeholder="How you'd like to appear on the class wall">
+<label>Choose your ink</label><div id="inks" class="inks" role="group" aria-label="Ink color"></div>
+<label for="sig">Draw a mark or signature</label><div class="sigbox"><canvas id="sig" width="900" height="290" aria-label="Draw your personal mark" role="img"></canvas></div>
+<div class="controls"><button type="button" class="secondary" id="clear">Clear</button><button type="button" class="primary" id="submit">Add My Mark</button></div>
+<div class="help"><strong>A class keepsake—not a legal signature.</strong> The name and mark you add appear on a publicly accessible class wall. Use a display name or initials if you prefer. We will not publish identifiable marks on LinkedIn without permission.</div>
+</section>
+<section class="card wall-area">
+<div class="frame"><canvas id="wall" width="1800" height="1100" role="img" aria-label="Adaptive INF 125 signature wall. Marks automatically adjust to fill available space."></canvas></div>
+<div class="bar"><span><strong id="count">0</strong> unique marks on our wall</span><span id="status" role="status">Connecting…</span><a class="projector-link" href="?projector=1" target="_blank" rel="noopener">Projector view</a></div>
+<p class="small">New signatures appear automatically. Spacing and size adjust as the wall fills. If saving is interrupted, check the wall before trying again.</p>
+</section>
+</main>
+<script>
+(function(){
+'use strict';
+const API='https://script.google.com/macros/s/AKfycbxiBZgw7zebOv_V1h7Xvt_7fTDxZUQUyPsN5Wk9ysb4CClOhSveLUONxq0pyE6wvQXN/exec';
+const params=new URLSearchParams(location.search);
+if(params.has('projector'))document.documentElement.classList.add('projector');
+const display=document.getElementById('wall'), ctx=display.getContext('2d');
+const signature=document.getElementById('sig'),pen=signature.getContext('2d');
+const status=document.getElementById('status'),count=document.getElementById('count'),submit=document.getElementById('submit'),nameField=document.getElementById('studentName');
+const inkContainer=document.getElementById('inks');
+const colors=['#171717','#9b6b00','#745319','#313d49','#703b3b'];let color=colors[0],max=30,marks=[],lines=[],active=null,drawn=false;
+const SIGNED='inf125-signature-wall-signed-v1';
+function normalizedName(n){return String(n||'').trim().replace(/\s+/g,' ').toLowerCase()}
+function unique(list){const seen=new Set();return (list||[]).filter(m=>{let k=normalizedName(m.name);if(!k||seen.has(k))return false;seen.add(k);return true})}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+function getBounds(strokes){let x0=1,y0=1,x1=0,y1=0,found=false;for(const line of strokes||[])for(const p of line){if(!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y)))continue;let x=clamp(Number(p.x),0,1),y=clamp(Number(p.y),0,1);found=true;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return found?{x:x0,y:y0,w:Math.max(.035,x1-x0),h:Math.max(.035,y1-y0)}:null}
+function chooseGrid(n,width,height){if(n<2)return {cols:1,rows:1};let best=null;for(let c=1;c<=n;c++){let r=Math.ceil(n/c),cw=width/c,ch=height/r,aspect=cw/ch;let empties=c*r-n;let score=Math.abs(Math.log(aspect/2.45))+empties*.045+(c===1&&n>3?.3:0);if(!best||score<best.score)best={cols:c,rows:r,score}}return best}
+function paintWall(){
+const W=display.width,H=display.height;
+ctx.fillStyle='#fffdf5';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#151515';ctx.font='900 45px Arial';ctx.textAlign='left';ctx.fillText('WE WERE HERE.',62,73);
+ctx.fillStyle='#b58300';ctx.fillRect(61,89,W-122,6);
+ctx.font='700 22px Arial';ctx.textAlign='right';ctx.fillStyle='#333';ctx.fillText('INF 125  /  AI LITERACY',W-64,72);
+const usable={x:58,y:128,w:W-116,h:H-215};
+const n=marks.length;
+if(!n){ctx.textAlign='center';ctx.fillStyle='#272727';ctx.font='700 70px Arial';ctx.fillText('Our story is still being written.',W/2,H/2-4);ctx.font='28px Arial';ctx.fillText('Add your mark to the class wall.',W/2,H/2+50)}
+else{
+const grid=chooseGrid(n,usable.w,usable.h);
+const cellH=usable.h/grid.rows;
+for(let i=0;i<n;i++){
+const row=Math.floor(i/grid.cols),col=i%grid.cols;
+const rowCount=Math.min(grid.cols,n-row*grid.cols),cellW=usable.w/rowCount;
+const cx=usable.x+(col+.5)*cellW,cy=usable.y+(row+.5)*cellH;
+const mark=marks[i],b=getBounds(mark.strokes);
+if(!b)continue;
+let maxW=cellW*.88,maxH=cellH*.72;
+let scale=Math.min(maxW/b.w,maxH/b.h);
+let mw=b.w*scale,mh=b.h*scale;
+ctx.save();ctx.translate(cx,cy);
+ctx.strokeStyle=/^#[0-9a-f]{6}$/i.test(mark.color||'')?mark.color:'#171717';
+ctx.lineWidth=clamp(Math.min(cellW,cellH)*.030,3.5,12);
+ctx.lineCap='round';ctx.lineJoin='round';
+for(const line of mark.strokes||[]){ctx.beginPath();let started=false;for(const p of line){if(!p||!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y)))continue;let x=(clamp(Number(p.x),0,1)-b.x-b.w/2)*scale,y=(clamp(Number(p.y),0,1)-b.y-b.h/2)*scale;if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y)}if(started){if(line.length===1){ctx.arc(0,0,2,0,Math.PI*2)}ctx.stroke()}}
+ctx.restore();
+}}
+ctx.fillStyle='#171717';ctx.fillRect(0,H-75,W,75);
+ctx.textAlign='left';ctx.fillStyle='#FFC72C';ctx.font='700 28px Arial';ctx.fillText('DIFFERENT PEOPLE. SHARED JOURNEY.',62,H-28);
+ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='700 23px Arial';ctx.fillText('NORTHERN KENTUCKY UNIVERSITY  ·  FALL 2026',W-62,H-29);
+count.textContent=n;
+}
+function say(msg,error){status.textContent=msg;status.style.color=error?'#b42318':''}
+async function load(silent){
+try{const r=await fetch(API+'?action=list&_='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Server '+r.status);const text=await r.text();let d;try{d=JSON.parse(text)}catch(_){throw Error('Unexpected server response')}if(!d.ok)throw Error(d.error||'Cannot load wall');marks=unique(d.signatures||[]);if(Number.isFinite(Number(d.max))&&Number(d.max)>0)max=Number(d.max);paintWall();if(!silent)say('Connected · '+marks.length+' marks');return true}catch(e){if(!silent)say('Connection issue: '+e.message,true);return false}}
+colors.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='ink'+(i===0?' selected':'');b.style.background=c;b.setAttribute('aria-label','Ink color '+(i+1));b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>{color=c;inkContainer.querySelectorAll('button').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});b.classList.add('selected');b.setAttribute('aria-pressed','true')};inkContainer.append(b)});
+function loc(e){const r=signature.getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)}}
+function drawInput(){pen.clearRect(0,0,900,290);pen.strokeStyle=color;pen.lineWidth=5;pen.lineCap='round';pen.lineJoin='round';for(const l of lines){pen.beginPath();l.forEach((p,i)=>{const x=p.x*900,y=p.y*290;if(i)pen.lineTo(x,y);else pen.moveTo(x,y)});pen.stroke()}}
+signature.addEventListener('pointerdown',e=>{e.preventDefault();active=[loc(e)];lines.push(active);drawn=true;try{signature.setPointerCapture(e.pointerId)}catch(_){}},{passive:false});
+signature.addEventListener('pointermove',e=>{if(!active)return;e.preventDefault();active.push(loc(e));drawInput()},{passive:false});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>signature.addEventListener(ev,()=>active=null));
+document.getElementById('clear').onclick=()=>{lines=[];active=null;drawn=false;pen.clearRect(0,0,900,290)};
+function signed(name){try{localStorage.setItem(SIGNED,JSON.stringify({name:name,at:Date.now()}))}catch(_){}nameField.disabled=true;submit.disabled=true;document.getElementById('clear').disabled=true;submit.textContent='Mark Added ✓';say('Your mark is on the wall. Thank you!')}
+try{let a=JSON.parse(localStorage.getItem(SIGNED)||'null');if(a)signed(a.name||'')}catch(_){}
+submit.onclick=async()=>{
+const name=nameField.value.trim().replace(/\s+/g,' ');
+if(!name)return alert('Please enter a display name.');
+if(!drawn||!lines.length)return alert('Please draw your mark.');
+submit.disabled=true;submit.textContent='Saving…';
+await load(true);
+if(marks.some(m=>normalizedName(m.name)===normalizedName(name))){signed(name);return}
+if(marks.length>=max){submit.disabled=false;submit.textContent='Add My Mark';return alert('The current wall has reached its submission limit. Please ask your instructor.')}
+try{
+const body=new URLSearchParams({action:'submit',name,color,strokes:JSON.stringify(lines)});
+const response=await fetch(API,{method:'POST',body});
+const data=JSON.parse(await response.text());if(!response.ok||!data.ok)throw Error(data.error||'Save failed');
+signed(name);await load(false);
+}catch(e){
+const confirmed=await load(true);if(confirmed&&marks.some(m=>normalizedName(m.name)===normalizedName(name))){signed(name);return}
+submit.disabled=false;submit.textContent='Add My Mark';say('Could not confirm save. Check the wall before retrying.',true);
+}};
+paintWall();load(false);setInterval(()=>{if(!document.hidden)load(true)},12000);
+})();
+</script>
+</body></html>
